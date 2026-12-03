@@ -137,26 +137,31 @@ const eliminar = async (item) => {
   return (
     <div className="h-screen bg-slate-100 p-6">
       <div className="flex h-full overflow-hidden rounded-2xl bg-white shadow">
-        <Sidebar
-          proyectos={proyectos}
-          proyectoActivo={ruta.proyecto_id}
-          onInicio={inicio}
-          onProyecto={(p) => {
-            setPila([]);
-            setRuta({ proyecto_id: p.id, carpeta_id: null });
-          }}
-        />
+            <Sidebar
+              proyectos={proyectos}
+              ruta={ruta}
+              recarga={recarga}
+              onInicio={inicio}
+              onProyecto={(p) => {
+                setPila([]);
+                setRuta({ proyecto_id: p.id, carpeta_id: null });
+              }}
+              onCarpeta={(c) => {
+                setPila([]);
+                setRuta({ proyecto_id: c.proyecto_id, carpeta_id: c.id });
+              }}
+            />
 
         <main className="flex min-w-0 flex-1 flex-col">
           <Topbar busqueda={busqueda} onBusqueda={setBusqueda} />
 
           <div className="flex-1 overflow-y-auto bg-slate-50 p-5">
-            <Acciones
-              dentroDeProyecto={Boolean(ruta.proyecto_id)}
-              onNuevaCarpeta={() => setModal("carpeta")}
-              onNuevoBoard={() => setModal("board")}
-              onSubirArchivo={subir}
-            />
+                <Acciones
+                  dentroDeProyecto={Boolean(ruta.proyecto_id)}
+                  onNuevaCarpeta={() => setModal("carpeta")}
+                  onNuevoBoard={() => setModal("board")}
+                  onSubirArchivo={subir}
+                />
 
             {pila.length > 0 && (
               <button

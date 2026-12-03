@@ -44,6 +44,14 @@ export const subirArchivo = ({ archivo, proyecto_id, carpeta_id }) => {
   return enviar("/api/archivos", { method: "POST", body: form });
 };
 
+// despligue de  carpetas para que se muestren en forma de arbol
+export async function obtenerCarpetas(params = {}) {
+  const limpios = Object.entries(params).filter(
+    ([, v]) => v !== undefined && v !== null && v !== ""
+  );
+  return enviar(`/api/carpetas?${new URLSearchParams(limpios)}`);
+}
+
 export const eliminarProyecto = (id) =>
   enviar(`/api/proyectos/${id}`, { method: "DELETE" });
 // segmento para eliminar una parte de las carpetas
@@ -51,4 +59,5 @@ export const eliminarCarpeta = (id) =>
   enviar(`/api/carpetas/${id}`, { method: "DELETE" });  
 export const eliminarArchivo = (id) =>
   enviar(`/api/archivos/${id}`, { method: "DELETE" });
+
 

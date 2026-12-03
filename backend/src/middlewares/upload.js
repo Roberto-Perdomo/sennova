@@ -2,8 +2,8 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
-
-export const UPLOADS_DIR = path.resolve("uploads");
+export const UPLOADS_DIR = path.resolve(process.env.UPLOADS_DIR ?? "uploads"); // esta en produccion 
+ // export const UPLOADS_DIR = path.resolve("uploads");// esta linea de codigo es desde la pc
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
 const storage = multer.diskStorage({
