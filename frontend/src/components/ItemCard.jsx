@@ -1,4 +1,5 @@
-import { Star, MoreVertical } from "lucide-react";
+import { useState } from "react";
+import { Star, MoreVertical, Trash2 } from "lucide-react";
 import { TIPOS } from "../tipos.jsx";
 
 const COLORES = [
@@ -20,13 +21,16 @@ const detalle = (item) =>
     ? formatearBytes(item.tamano)
     : `${item.total_elementos} ${item.total_elementos === 1 ? "elemento" : "elementos"}`;
 
-export default function ItemCard({ item, favorito, onFavorito, onAbrir }) {
+export default function ItemCard({ item, favorito, onFavorito, onAbrir, onEliminar }) {
   const { etiqueta, Icono, color } = TIPOS[item.tipo];
+  const [menu, setMenu] = useState(false);
+  const puedeEliminar = Boolean(onEliminar);
+
 
   return (
     <div
       onClick={() => onAbrir(item)}
-      className="cursor-pointer rounded-xl border border-slate-200 bg-white p-3 transition hover:shadow-md"
+      className="relative cursor-pointer rounded-xl border border-slate-200 bg-white p-3 transition hover:shadow-md"
     >
       <div className="flex items-center justify-between">
         <button
@@ -40,10 +44,42 @@ export default function ItemCard({ item, favorito, onFavorito, onAbrir }) {
             className={`h-4 w-4 ${favorito ? "fill-amber-400 text-amber-400" : "text-slate-300"}`}
           />
         </button>
-        <button onClick={(e) => e.stopPropagation()} className="text-slate-400">
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            if (puedeEliminar) setMenu((m) => !m);
+          }}
+          aria-label="Opciones"
+          className="text-slate-400 hover:text-slate-600"
+        >
           <MoreVertical className="h-4 w-4" />
         </button>
       </div>
+
+      {menu && (
+        <>
+          {/* Capa invisible: al hacer clic fuera se cierra el menú */}
+          <div
+            className="fixed inset-0 z-10"
+            onClick={(e) => {
+              e.stopPropagation();
+              setMenu(false);
+            }}
+          />
+          <div className="absolute right-3 top-9 z-20 w-40 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setMenu(false);
+                onEliminar(item);
+              }}
+              className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50"
+            >
+              <Trash2 className="h-4 w-4" /> Eliminar
+            </button>
+          </div>
+        </>
+      )}
 
       <div className="flex h-28 items-center justify-center">
         <Icono className={`h-16 w-16 ${color}`} fill="currentColor" stroke="white" strokeWidth={1.5} />

@@ -43,3 +43,12 @@ export const subirArchivo = ({ archivo, proyecto_id, carpeta_id }) => {
   form.append("subido_por", USUARIO_ID);
   return enviar("/api/archivos", { method: "POST", body: form });
 };
+
+export const eliminarProyecto = (id) =>
+  enviar(`/api/proyectos/${id}`, { method: "DELETE" });
+// segmento para eliminar una parte de las carpetas
+export const eliminarCarpeta = (id) =>
+  enviar(`/api/carpetas/${id}`, { method: "DELETE" });  
+export const eliminarArchivo = (id) =>
+  enviar(`/api/archivos/${id}`, { method: "DELETE" });
+

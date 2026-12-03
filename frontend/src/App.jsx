@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { obtenerExplorer, crearProyecto, crearCarpeta, subirArchivo } from "./api";
+import { obtenerExplorer, crearProyecto, crearCarpeta, subirArchivo, eliminarProyecto, eliminarArchivo,  eliminarCarpeta } from "./api";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import Acciones from "./components/Acciones";
@@ -109,6 +109,31 @@ export default function App() {
     }
   };
 
+ // aqui se pega el eliminar en app,jsx  despues del subir
+const eliminar = async (item) => {
+  const mensajes = {
+    carpeta: `¿Eliminar la carpeta "${item.nombre}"?`,
+    board: `¿Eliminar el board "${item.nombre}"?`,
+    documento: `¿Mover "${item.nombre}" a la papelera?`,
+  };
+  if (!window.confirm(mensajes[item.tipo])) return;
+
+  const acciones = {
+    carpeta: eliminarCarpeta,
+    board: eliminarProyecto,
+    documento: eliminarArchivo,
+  };
+
+  try {
+    await acciones[item.tipo](item.id);
+    setError(null);
+    refrescar();
+  } catch (e) {
+    setError(e.message);
+  }
+};
+  
+
   return (
     <div className="h-screen bg-slate-100 p-6">
       <div className="flex h-full overflow-hidden rounded-2xl bg-white shadow">
@@ -157,6 +182,7 @@ export default function App() {
                   favorito={favoritos.has(`${item.tipo}-${item.id}`)}
                   onFavorito={alternarFavorito}
                   onAbrir={abrir}
+                  onEliminar={eliminar}
                 />
               ))}
             </div>
